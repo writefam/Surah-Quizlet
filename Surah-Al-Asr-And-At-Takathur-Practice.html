@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Vocabulary practice for Surah Al-'Asr and At-Takathur — 12 words, flashcards, quizzes, and study guide." />
+<title>Al-'Asr &amp; At-Takathur Vocabulary — The Twelve Words</title>
+<style>
+  :root{
+    --primary:#2c3e50;
+    --secondary:#34495e;
+    --accent:#e67e22;
+    --bg:#f4f6f8;
+    --card-bg:#ffffff;
+    --correct:#27ae60;
+    --wrong:#e74c3c;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    padding:20px;
+    background-color:var(--bg);
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    color:var(--primary);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+  }
+
+  /* ---------- Title above the container ---------- */
+  h1{
+    margin:0 0 6px;
+    font-size:1.55rem;
+    font-weight:700;
+    color:var(--primary);
+    text-align:center;
+    letter-spacing:.01em;
+  }
+
+  .subtitle{
+    margin:0 0 18px;
+    font-size:.76rem;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:#95a5a6;
+    text-align:center;
+  }
+
+  /* ---------- Main container ---------- */
+  .app-container{
+    width:100%;
+    max-width:650px;
+    margin:0 auto;
+    background:var(--card-bg);
+    border-radius:12px;
+    box-shadow:0 6px 24px rgba(44,62,80,.10);
+    padding:20px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .nav-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:5px;
+    border-bottom:2px solid #ecf0f1;
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+
+  .tab-btn{
+    font-family:inherit;
+    font-size:.88rem;
+    padding:9px 14px;
+    border:none;
+    border-radius:5px;
+    background:transparent;
+    color:#7f8c8d;
+    cursor:pointer;
+    transition:background .18s,color .18s;
+    white-space:nowrap;
+  }
+
+  .tab-btn:hover{ background:#f0f3f5; color:var(--secondary); }
+
+  .tab-btn.active{
+    background:var(--primary);
+    color:#ffffff;
+  }
+
+  /* ---------- Panels ---------- */
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  /* ---------- Generic buttons ---------- */
+  .btn{
+    font-family:inherit;
+    font-size:.9rem;
+    padding:10px 18px;
+    border:1px solid #d5dbdf;
+    border-radius:6px;
+    background:#ffffff;
+    color:var(--secondary);
+    cursor:pointer;
+    transition:background .18s,color .18s,border-color .18s,transform .08s;
+    line-height:1.2;
+  }
+  .btn:hover:not(:disabled){ background:#f0f3f5; }
+  .btn:active:not(:disabled){ transform:translateY(1px); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+  .btn.accent{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#ffffff;
+  }
+  .btn.accent:hover:not(:disabled){ background:#d35400; border-color:#d35400; }
+
+  .btn.primary{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#ffffff;
+  }
+  .btn.primary:hover:not(:disabled){ background:#1f2d3a; border-color:#1f2d3a; }
+
+  .btn.small{ font-size:.78rem; padding:7px 12px; }
+
+  /* ---------- Audio / copy round buttons ---------- */
+  .audio-btn,
+  .copy-btn{
+    border:2px solid #bdc3c7;
+    background:#ffffff;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    line-height:1;
+    cursor:pointer;
+    flex:0 0 auto;
+    transition:background .18s,border-color .18s;
+    font-family:inherit;
+  }
+  .audio-btn:hover,
+  .copy-btn:hover{ background:#f4f6f8; border-color:var(--accent); }
+
+  .audio-btn.big,
+  .copy-btn.big{ width:48px; height:48px; font-size:1.3rem; }
+
+  .audio-btn.small,
+  .copy-btn.small{ width:36px; height:36px; font-size:1rem; }
+
+  @keyframes pulse{
+    0%   { transform:scale(1);    box-shadow:0 0 0 0 rgba(230,126,34,.45); }
+    50%  { transform:scale(1.10); box-shadow:0 0 0 6px rgba(230,126,34,0); }
+    100% { transform:scale(1);    box-shadow:0 0 0 0 rgba(230,126,34,0); }
+  }
+  .speaking{ animation:pulse .9s ease-in-out infinite; border-color:var(--accent) !important; }
+
+  /* ---------- Arabic helpers ---------- */
+  .arabic,
+  [dir="rtl"]{
+    direction:rtl;
+    unicode-bidi:isolate;
+  }
+
+  /* ============================================================
+     FLASHCARDS
+     ============================================================ */
+  .flashcard-wrapper{
+    perspective:1000px;
+    height:350px;
+    margin-bottom:18px;
+  }
+
+  .flashcard{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .6s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+    outline:none;
+  }
+  .flashcard.flipped{ transform:rotateY(180deg); }
+  .flashcard:focus-visible .card-face{ box-shadow:0 0 0 3px rgba(230,126,34,.5); }
+
+  .card-face{
+    position:absolute;
+    inset:0;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .card-front{
+    background:linear-gradient(135deg,#ffffff 0%,#ecf0f1 100%);
+    border:2px solid #bdc3c7;
+  }
+
+  .card-back{
+    background:linear-gradient(135deg,#e8f4f8 0%,#d1e8f0 100%);
+    border:2px solid #a9cce3;
+    transform:rotateY(180deg);
+  }
+
+  .arabic-big{
+    font-size:3.5rem;
+    line-height:1.6;
+    font-weight:700;
+    color:var(--primary);
+    direction:rtl;
+    unicode-bidi:isolate;
+    word-break:break-word;
+    margin-bottom:14px;
+    padding:0 6px;
+  }
+
+  .emoji-big{
+    font-size:2.8rem;
+    line-height:1.2;
+    margin-bottom:8px;
+  }
+
+  .english-word{
+    font-size:1.6rem;
+    font-weight:700;
+    color:var(--secondary);
+    margin-bottom:8px;
+    line-height:1.3;
+  }
+
+  .description{
+    font-style:italic;
+    color:#7f8c8d;
+    font-size:.9rem;
+    line-height:1.5;
+    margin-top:8px;
+    max-width:92%;
+  }
+
+  .hint{
+    position:absolute;
+    bottom:14px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    color:#95a5a6;
+    text-transform:uppercase;
+  }
+
+  .fc-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:16px;
+  }
+
+  .fc-progress{
+    font-weight:700;
+    color:var(--secondary);
+    font-size:.95rem;
+    min-width:70px;
+    text-align:center;
+  }
+
+  .center{ text-align:center; }
+
+  /* ============================================================
+     QUIZZES
+     ============================================================ */
+  .score{
+    text-align:center;
+    font-weight:700;
+    font-size:1rem;
+    color:var(--secondary);
+    margin-bottom:12px;
+    letter-spacing:.02em;
+  }
+
+  .prompt{
+    text-align:center;
+    font-weight:700;
+    font-size:.98rem;
+    color:var(--primary);
+    margin-bottom:12px;
+  }
+
+  .prompt-box{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+    padding:10px;
+  }
+
+  .arabic-quiz{
+    font-size:3rem;
+    line-height:1.6;
+    font-weight:700;
+    color:var(--primary);
+    direction:rtl;
+    unicode-bidi:isolate;
+    word-break:break-word;
+  }
+
+  .prompt-emoji{
+    font-size:2.8rem;
+    line-height:1.1;
+    width:100%;
+    text-align:center;
+  }
+
+  .prompt-english-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    flex-wrap:wrap;
+  }
+
+  .english-bold{
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--secondary);
+    line-height:1.3;
+  }
+
+  .prompt-box .description{
+    width:100%;
+    max-width:100%;
+    margin-top:2px;
+  }
+
+  .final-score{
+    font-size:1.3rem;
+    font-weight:700;
+    color:var(--correct);
+    padding:10px 0;
+  }
+
+  .options{ margin-bottom:14px; }
+
+  .option-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+  }
+
+  .option-btn{
+    flex:1 1 auto;
+    min-width:0;
+    font-family:inherit;
+    font-size:.95rem;
+    text-align:left;
+    padding:12px 14px;
+    border:2px solid #dfe6e9;
+    border-radius:8px;
+    background:#ffffff;
+    color:var(--secondary);
+    cursor:pointer;
+    transition:border-color .18s,background .18s,color .18s;
+    line-height:1.35;
+  }
+
+  .option-btn:hover:not(:disabled){
+    border-color:var(--primary);
+    background:#f8fafb;
+  }
+
+  .option-btn:disabled{ cursor:default; }
+
+  .option-btn.correct{
+    background:rgba(39,174,96,.12);
+    border-color:var(--correct);
+    color:var(--correct);
+    font-weight:700;
+  }
+
+  .option-btn.wrong{
+    background:rgba(231,76,60,.12);
+    border-color:var(--wrong);
+    color:var(--wrong);
+    font-weight:700;
+  }
+
+  .option-btn.arabic{
+    direction:rtl;
+    unicode-bidi:isolate;
+    font-size:1.5rem;
+    line-height:1.9;
+    text-align:right;
+    padding:6px 14px;
+  }
+
+  .feedback{
+    min-height:22px;
+    text-align:center;
+    font-size:.92rem;
+    font-weight:600;
+    margin-bottom:14px;
+    line-height:1.4;
+  }
+  .feedback.correct{ color:var(--correct); }
+  .feedback.wrong{ color:var(--wrong); }
+
+  .inline-arabic{
+    font-size:1.25rem;
+    direction:rtl;
+    unicode-bidi:isolate;
+    line-height:1.8;
+  }
+
+  .quiz-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* ============================================================
+     STUDY GUIDE
+     ============================================================ */
+  .study-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+
+  .study-title{
+    font-weight:700;
+    font-size:1rem;
+    color:var(--primary);
+  }
+
+  .study-list{
+    max-height:450px;
+    overflow-y:auto;
+    padding-right:4px;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .study-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:12px;
+    border:1px solid #ecf0f1;
+    border-radius:10px;
+    background:#ffffff;
+    margin-bottom:10px;
+  }
+  .study-item:last-child{ margin-bottom:0; }
+
+  .study-emoji{
+    font-size:2rem;
+    line-height:1.1;
+    flex:0 0 auto;
+    width:42px;
+    text-align:center;
+  }
+
+  .study-content{
+    flex:1 1 auto;
+    min-width:0;
+  }
+
+  .study-arabic-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .study-arabic{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--primary);
+    direction:rtl;
+    unicode-bidi:isolate;
+    line-height:1.8;
+    word-break:break-word;
+  }
+
+  .study-english-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:4px;
+  }
+
+  .study-english{
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--secondary);
+  }
+
+  .study-desc{
+    font-style:italic;
+    font-size:.86rem;
+    color:#7f8c8d;
+    line-height:1.5;
+    margin-top:4px;
+  }
+
+  .details-hidden .study-details{ display:none; }
+
+  /* ---------- Footer ---------- */
+  .app-footer{
+    margin-top:22px;
+    padding-top:14px;
+    border-top:1px solid #ecf0f1;
+    font-size:.8rem;
+    color:#95a5a6;
+    text-align:center;
+    line-height:1.55;
+  }
+  .app-footer p{ margin:0; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:480px){
+    body{ padding:12px; }
+    h1{ font-size:1.25rem; }
+    .subtitle{ font-size:.68rem; margin-bottom:14px; }
+    .app-container{ padding:14px; border-radius:10px; }
+    .nav-tabs{ gap:4px; padding-bottom:8px; margin-bottom:16px; }
+    .tab-btn{ font-size:.76rem; padding:7px 10px; }
+    .flashcard-wrapper{ height:320px; }
+    .card-face{ padding:16px; }
+    .arabic-big{ font-size:2.4rem; }
+    .emoji-big{ font-size:2.2rem; }
+    .english-word{ font-size:1.3rem; }
+    .description{ font-size:.82rem; }
+    .arabic-quiz{ font-size:2.2rem; }
+    .prompt-emoji{ font-size:2.2rem; }
+    .english-bold{ font-size:1.15rem; }
+    .btn{ font-size:.82rem; padding:8px 12px; }
+    .btn.small{ font-size:.74rem; padding:6px 10px; }
+    .option-btn{ font-size:.88rem; padding:10px 12px; }
+    .option-btn.arabic{ font-size:1.25rem; padding:6px 12px; }
+    .audio-btn.big,
+    .copy-btn.big{ width:44px; height:44px; font-size:1.15rem; }
+    .audio-btn.small,
+    .copy-btn.small{ width:32px; height:32px; font-size:.9rem; }
+    .study-arabic{ font-size:1.45rem; }
+    .study-english{ font-size:1rem; }
+    .study-emoji{ font-size:1.6rem; width:34px; }
+    .study-list{ max-height:380px; }
+    .app-footer{ font-size:.74rem; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Al-'Asr &amp; At-Takathur</h1>
+  <div class="subtitle">Weeks 12 &amp; 13 · Twelve Vocabulary Words</div>
+
+  <div class="app-container">
+
+    <!-- ================= TABS ================= -->
+    <div class="nav-tabs" role="tablist" aria-label="App sections">
+      <button type="button" class="tab-btn active" data-tab="flashcards" role="tab" aria-selected="true">Flashcards</button>
+      <button type="button" class="tab-btn" data-tab="quiz-ae" role="tab" aria-selected="false">Quiz (Ar ➔ En)</button>
+      <button type="button" class="tab-btn" data-tab="quiz-ea" role="tab" aria-selected="false">Quiz (En ➔ Ar)</button>
+      <button type="button" class="tab-btn" data-tab="study" role="tab" aria-selected="false">Study Guide</button>
+	  <a class="tab nav-back" href="index.html">&#8592; All Surahs</a>
+    </div>
+
+    <!-- ================= FLASHCARDS ================= -->
+    <section class="tab-panel active" id="panel-flashcards" data-panel="flashcards" role="tabpanel">
+      <div class="flashcard-wrapper">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Vocabulary flashcard. Activate to flip.">
+          <div class="card-face card-front">
+            <div class="arabic-big" id="fcArabic">الْعَصْرِ</div>
+            <button type="button" class="audio-btn big" id="fcAudioFront" aria-label="Listen to the Arabic word">🔊</button>
+            <div class="hint">Tap card to flip</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="emoji-big" id="fcEmoji">🕰️</div>
+            <div class="english-word" id="fcEnglish">The time</div>
+            <button type="button" class="audio-btn small" id="fcAudioBack" aria-label="Listen to the English word">🔊</button>
+            <div class="description" id="fcDesc">Description</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav">
+        <button type="button" class="btn" id="fcPrev">◀ Previous</button>
+        <div class="fc-progress" id="fcProgress">1 / 12</div>
+        <button type="button" class="btn" id="fcNext">Next ▶</button>
+      </div>
+
+      <div class="center">
+        <button type="button" class="btn accent" id="fcShuffle">🔀 Shuffle Deck</button>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ Ar ➔ En ================= -->
+    <section class="tab-panel" id="panel-quiz-ae" data-panel="quiz-ae" role="tabpanel">
+      <div class="score" id="aeScore">Score: 0 / 12</div>
+      <div class="prompt" id="aePrompt">What is the meaning of this word?</div>
+      <div class="prompt-box" id="aePromptBox"></div>
+      <div class="options" id="aeOptions"></div>
+      <div class="feedback" id="aeFeedback"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn primary" id="aeNext" disabled>Next Question</button>
+        <button type="button" class="btn" id="aeRestart">Restart Quiz</button>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ En ➔ Ar ================= -->
+    <section class="tab-panel" id="panel-quiz-ea" data-panel="quiz-ea" role="tabpanel">
+      <div class="score" id="eaScore">Score: 0 / 12</div>
+      <div class="prompt" id="eaPrompt">Which Arabic word matches this meaning?</div>
+      <div class="prompt-box" id="eaPromptBox"></div>
+      <div class="options" id="eaOptions"></div>
+      <div class="feedback" id="eaFeedback"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn primary" id="eaNext" disabled>Next Question</button>
+        <button type="button" class="btn" id="eaRestart">Restart Quiz</button>
+      </div>
+    </section>
+
+    <!-- ================= STUDY GUIDE ================= -->
+    <section class="tab-panel" id="panel-study" data-panel="study" role="tabpanel">
+      <div class="study-header">
+        <div class="study-title">All 12 Vocabulary Words</div>
+        <button type="button" class="btn accent small" id="studyToggle">Hide Details</button>
+      </div>
+      <div class="study-list" id="studyList"></div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="app-footer">
+      <p>
+        🔊 Audio is generated by your browser's built-in text-to-speech engine, which is
+        <strong>not perfect for Qur'anic Arabic</strong> with full harakat. Please verify your
+        pronunciation with a qualified teacher or a dedicated Qur'an app. If a word sounds
+        off, use the <strong>📋 copy</strong> button and paste the exact Arabic into an app you
+        trust for accurate audio.
+      </p>
+    </footer>
+
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     VOCABULARY DATA  (12 words — pages 1 & 2 of the study packet)
+     ============================================================ */
+  var VOCAB = [
+    {
+      id: 1,
+      arabic: 'الْعَصْرِ',
+      english: "The time ('Asr)",
+      emoji: '🕰️',
+      description: "The clock tower at 'Asr. Allah swears by time. 'Asr is also the afternoon prayer."
+    },
+    {
+      id: 2,
+      arabic: 'خُسْرٍ',
+      english: 'Loss',
+      emoji: '🍦',
+      description: 'The melting ice cream. Time left unused melts away like it.'
+    },
+    {
+      id: 3,
+      arabic: 'آمَنُوا',
+      english: 'They believed',
+      emoji: '🕌',
+      description: 'The people walking into the masjid. Iman, faith, comes from this word.'
+    },
+    {
+      id: 4,
+      arabic: 'الصَّالِحَاتِ',
+      english: 'The good deeds',
+      emoji: '🛍️',
+      description: "Carrying the old woman's groceries. Salih means good and right."
+    },
+    {
+      id: 5,
+      arabic: 'وَتَوَاصَوْا',
+      english: 'And they reminded each other',
+      emoji: '🤝',
+      description: 'One girl reminds her friend that it is time to pray.'
+    },
+    {
+      id: 6,
+      arabic: 'أَلْهَاكُمْ',
+      english: 'It distracted you',
+      emoji: '📱',
+      description: 'The phone. It keeps her busy until the time is gone.'
+    },
+    {
+      id: 7,
+      arabic: 'التَّكَاثُرُ',
+      english: 'Wanting more and more',
+      emoji: '🎁',
+      description: 'The pile of bags: more than she needs, and she still wants more.'
+    },
+    {
+      id: 8,
+      arabic: 'زُرْتُمُ',
+      english: 'You visited',
+      emoji: '🚪',
+      description: 'The family at the graveyard gate. In the surah it means: until you die.'
+    },
+    {
+      id: 9,
+      arabic: 'الْمَقَابِرَ',
+      english: 'The graveyards',
+      emoji: '🪦',
+      description: 'The quiet graves behind the wall. One grave is a qabr.'
+    },
+    {
+      id: 10,
+      arabic: 'سَوْفَ تَعْلَمُونَ',
+      english: 'You will soon know',
+      emoji: '✉️',
+      description: 'The girl opening the envelope. In a moment she will know.'
+    },
+    {
+      id: 11,
+      arabic: 'لَتَسْأَلُنَّ',
+      english: 'You will surely be asked',
+      emoji: '❓',
+      description: 'Her mother asks her a question. On that Day, Allah asks about every blessing.'
+    },
+    {
+      id: 12,
+      arabic: 'النَّعِيمِ',
+      english: 'The blessings',
+      emoji: '🌴',
+      description: 'Dates, water and shade: blessings we will be asked about.'
+    }
+  ];
+
+  var TOTAL = VOCAB.length;
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function mkButton(className, icon, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = icon;
+    if (label) { b.setAttribute('aria-label', label); }
+    return b;
+  }
+
+  /* ============================================================
+     SPEECH ENGINE
+     ============================================================ */
+  var synth = (typeof window !== 'undefined' && window.speechSynthesis) ? window.speechSynthesis : null;
+
+  function loadVoices() {
+    /* Calling getVoices() also primes the engine on some browsers. */
+    if (synth && typeof synth.getVoices === 'function') {
+      try { synth.getVoices(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  if (synth) {
+    loadVoices();
+    if (typeof synth.onvoiceschanged !== 'undefined') {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function normaliseLang(l) {
+    return String(l || '').replace(/_/g, '-').toLowerCase();
+  }
+
+  function pickVoice(lang) {
+    if (!synth || typeof synth.getVoices !== 'function') { return null; }
+    var voices;
+    try { voices = synth.getVoices() || []; } catch (e) { return null; }
+    if (!voices.length) { return null; }
+
+    var target = normaliseLang(lang);
+    var base = target.split('-')[0];
+    var i;
+
+    /* 1) Exact match (e.g. ar-SA / en-US) */
+    for (i = 0; i < voices.length; i++) {
+      if (normaliseLang(voices[i].lang) === target) { return voices[i]; }
+    }
+    /* 2) Any voice whose lang starts with ar / en */
+    for (i = 0; i < voices.length; i++) {
+      if (normaliseLang(voices[i].lang).indexOf(base) === 0) { return voices[i]; }
+    }
+    return null;
+  }
+
+  /**
+   * Final Harakah trick.
+   * For Arabic only: if the LAST character is Fathah, Dammah or Kasrah,
+   * append an Arabic comma so the engine pronounces the final short vowel.
+   * Sukoon -> unchanged. Anything else -> unchanged.
+   * NOTE: no long-vowel letters are ever added.
+   */
+  function getTTSText(text, lang) {
+    if (!text) { return text; }
+    if (normaliseLang(lang).indexOf('ar') !== 0) { return text; }
+
+    var FATHAH = '\u064E';
+    var DAMMAH = '\u064F';
+    var KASRAH = '\u0650';
+    var SUKOON = '\u0652';
+    var ARABIC_COMMA = '\u060C';
+
+    var last = text.charAt(text.length - 1);
+
+    if (last === SUKOON) { return text; }
+    if (last === FATHAH || last === DAMMAH || last === KASRAH) {
+      return text + ARABIC_COMMA;
+    }
+    return text;
+  }
+
+  function clearSpeaking() {
+    var els = document.querySelectorAll('.speaking');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.remove('speaking');
+    }
+  }
+
+  function stopSpeech() {
+    if (synth) {
+      try { synth.cancel(); } catch (e) { /* ignore */ }
+    }
+    clearSpeaking();
+  }
+
+  function speak(text, lang, btn) {
+    if (!synth || !text) { return; }
+
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+    clearSpeaking();
+
+    var utter = new SpeechSynthesisUtterance(getTTSText(text, lang));
+    utter.lang = lang;
+    utter.rate = 0.5;   /* very slow */
+    utter.pitch = 1.0;
+
+    var voice = pickVoice(lang);
+    if (voice) { utter.voice = voice; }
+
+    if (btn) {
+      btn.classList.add('speaking');
+      utter.onend = function () { btn.classList.remove('speaking'); };
+      utter.onerror = function () { btn.classList.remove('speaking'); };
+    }
+
+    try {
+      synth.speak(utter);
+    } catch (e) {
+      if (btn) { btn.classList.remove('speaking'); }
+    }
+  }
+
+  /* ============================================================
+     COPY TO CLIPBOARD  (copies the ORIGINAL Arabic — never TTS text)
+     ============================================================ */
+  function copyText(text, btn) {
+    function markDone() {
+      if (!btn) { return; }
+      btn.textContent = '✅';
+      window.setTimeout(function () {
+        btn.textContent = '📋';
+      }, 1500);
+    }
+
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { markDone(); }
+      } catch (e) { /* ignore */ }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markDone, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
+  /* ============================================================
+     TABS
+     ============================================================ */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = {
+    'flashcards': document.getElementById('panel-flashcards'),
+    'quiz-ae': document.getElementById('panel-quiz-ae'),
+    'quiz-ea': document.getElementById('panel-quiz-ea'),
+    'study': document.getElementById('panel-study')
+  };
+
+  function switchTab(name) {
+    stopSpeech();
+    tabButtons.forEach(function (b) {
+      var active = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (key) {
+      if (panels[key]) {
+        panels[key].classList.toggle('active', key === name);
+      }
+    });
+  }
+
+  tabButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      switchTab(b.getAttribute('data-tab'));
+    });
+  });
+
+  /* ============================================================
+     FLASHCARDS
+     ============================================================ */
+  var fcDeck = VOCAB.slice();
+  var fcIndex = 0;
+
+  var elFlashcard   = document.getElementById('flashcard');
+  var elFcArabic    = document.getElementById('fcArabic');
+  var elFcEmoji     = document.getElementById('fcEmoji');
+  var elFcEnglish   = document.getElementById('fcEnglish');
+  var elFcDesc      = document.getElementById('fcDesc');
+  var elFcProgress  = document.getElementById('fcProgress');
+  var elFcAudioFr   = document.getElementById('fcAudioFront');
+  var elFcAudioBk   = document.getElementById('fcAudioBack');
+
+  function currentCard() { return fcDeck[fcIndex]; }
+
+  function renderFlashcard(resetFlip) {
+    var v = currentCard();
+    if (!v) { return; }
+    elFcArabic.textContent  = v.arabic;
+    elFcEmoji.textContent   = v.emoji;
+    elFcEnglish.textContent = v.english;
+    elFcDesc.textContent    = v.description;
+    elFcProgress.textContent = (fcIndex + 1) + ' / ' + fcDeck.length;
+    if (resetFlip !== false) {
+      elFlashcard.classList.remove('flipped');
+    }
+  }
+
+  elFlashcard.addEventListener('click', function () {
+    elFlashcard.classList.toggle('flipped');
+  });
+
+  elFlashcard.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      elFlashcard.classList.toggle('flipped');
+    }
+  });
+
+  elFcAudioFr.addEventListener('click', function (e) {
+    e.stopPropagation();               /* must NOT flip the card */
+    speak(currentCard().arabic, 'ar-SA', elFcAudioFr);
+  });
+
+  elFcAudioBk.addEventListener('click', function (e) {
+    e.stopPropagation();               /* must NOT flip the card */
+    speak(currentCard().english, 'en-US', elFcAudioBk);
+  });
+
+  document.getElementById('fcPrev').addEventListener('click', function () {
+    fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+    renderFlashcard();
+  });
+
+  document.getElementById('fcNext').addEventListener('click', function () {
+    fcIndex = (fcIndex + 1) % fcDeck.length;
+    renderFlashcard();
+  });
+
+  document.getElementById('fcShuffle').addEventListener('click', function () {
+    fcDeck = shuffle(VOCAB);
+    fcIndex = 0;
+    renderFlashcard();
+  });
+
+  /* ============================================================
+     QUIZ ENGINE (shared by both directions)
+     ============================================================ */
+  function createQuizEngine(cfg) {
+    var state = {
+      order: [],
+      idx: 0,
+      correct: 0,
+      answered: false,
+      done: false
+    };
+
+    function updateScore() {
+      cfg.scoreEl.textContent = 'Score: ' + state.correct + ' / ' + TOTAL;
+    }
+
+    function clearFeedback() {
+      cfg.feedbackEl.textContent = '';
+      cfg.feedbackEl.className = 'feedback';
+    }
+
+    function start() {
+      state.order = shuffle(VOCAB);
+      state.idx = 0;
+      state.correct = 0;
+      state.answered = false;
+      state.done = false;
+      updateScore();
+      clearFeedback();
+      cfg.nextBtn.disabled = true;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      var q = state.order[state.idx];
+      state.answered = false;
+      clearFeedback();
+
+      cfg.nextBtn.disabled = true;
+      cfg.nextBtn.textContent = (state.idx === TOTAL - 1) ? 'Finish Quiz' : 'Next Question';
+
+      cfg.promptEl.textContent = cfg.promptText;
+      cfg.renderPrompt(cfg.promptBoxEl, q);
+
+      /* Build options: correct answer + 3 shuffled distractors */
+      var others = VOCAB.filter(function (v) { return v.id !== q.id; });
+      var distractors = shuffle(others).slice(0, 3);
+      var opts = shuffle([q].concat(distractors));
+
+      cfg.optionsEl.innerHTML = '';
+
+      opts.forEach(function (o) {
+        var row = document.createElement('div');
+        row.className = 'option-row';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.setAttribute('data-id', String(o.id));
+
+        if (cfg.direction === 'ae') {
+          btn.textContent = o.english;
+        } else {
+          btn.classList.add('arabic');
+          btn.setAttribute('dir', 'rtl');
+          btn.textContent = o.arabic;
+        }
+
+        btn.addEventListener('click', function () {
+          handleAnswer(o, q, btn);
+        });
+
+        var audioBtn = mkButton('audio-btn small', '🔊', 'Listen');
+        audioBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (cfg.direction === 'ae') {
+            speak(o.english, 'en-US', audioBtn);
+          } else {
+            speak(o.arabic, 'ar-SA', audioBtn);
+          }
+        });
+
+        row.appendChild(btn);
+        row.appendChild(audioBtn);
+        cfg.optionsEl.appendChild(row);
+      });
+    }
+
+    function handleAnswer(chosen, q, chosenBtn) {
+      if (state.answered || state.done) { return; }
+      state.answered = true;
+
+      var isCorrect = (chosen.id === q.id);
+      if (isCorrect) { state.correct++; }
+      updateScore();
+
+      /* Lock every option and highlight */
+      var all = cfg.optionsEl.querySelectorAll('.option-btn');
+      for (var i = 0; i < all.length; i++) {
+        var b = all[i];
+        b.disabled = true;
+        var id = Number(b.getAttribute('data-id'));
+        if (id === q.id) {
+          b.classList.add('correct');
+        } else if (b === chosenBtn) {
+          b.classList.add('wrong');
+        }
+      }
+
+      if (isCorrect) {
+        cfg.feedbackEl.textContent = 'Correct! ✅';
+        cfg.feedbackEl.className = 'feedback correct';
+      } else {
+        var answerText = (cfg.direction === 'ae') ? q.english : q.arabic;
+        cfg.feedbackEl.innerHTML = 'Incorrect. The correct answer is: ' +
+          '<span class="inline-arabic">' + answerText + '</span>';
+        cfg.feedbackEl.className = 'feedback wrong';
+      }
+
+      cfg.nextBtn.disabled = false;
+    }
+
+    function finish() {
+      state.done = true;
+      cfg.promptEl.textContent = 'Quiz Completed! 🎉';
+      cfg.promptBoxEl.innerHTML = '';
+      var final = document.createElement('div');
+      final.className = 'final-score';
+      final.textContent = 'Final Score: ' + state.correct + ' / ' + TOTAL;
+      cfg.promptBoxEl.appendChild(final);
+      cfg.optionsEl.innerHTML = '';
+      clearFeedback();
+      cfg.nextBtn.disabled = true;
+      cfg.nextBtn.textContent = 'Next Question';
+    }
+
+    cfg.nextBtn.addEventListener('click', function () {
+      if (state.done) { return; }
+      if (state.idx < TOTAL - 1) {
+        state.idx++;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    });
+
+    cfg.restartBtn.addEventListener('click', start);
+
+    return { start: start };
+  }
+
+  /* ---------- Prompt renderers ---------- */
+  function renderPromptAE(container, q) {
+    container.innerHTML = '';
+
+    var word = document.createElement('span');
+    word.className = 'arabic-quiz';
+    word.setAttribute('dir', 'rtl');
+    word.textContent = q.arabic;
+
+    var audioBtn = mkButton('audio-btn big', '🔊', 'Listen to the Arabic word');
+    audioBtn.addEventListener('click', function () {
+      speak(q.arabic, 'ar-SA', audioBtn);
+    });
+
+    var copyBtn = mkButton('copy-btn big', '📋', 'Copy the Arabic word');
+    copyBtn.addEventListener('click', function () {
+      copyText(q.arabic, copyBtn);
+    });
+
+    container.appendChild(word);
+    container.appendChild(audioBtn);
+    container.appendChild(copyBtn);
+  }
+
+  function renderPromptEA(container, q) {
+    container.innerHTML = '';
+
+    var emoji = document.createElement('div');
+    emoji.className = 'prompt-emoji';
+    emoji.textContent = q.emoji;
+
+    var row = document.createElement('div');
+    row.className = 'prompt-english-row';
+
+    var word = document.createElement('span');
+    word.className = 'english-bold';
+    word.textContent = q.english;
+
+    var audioBtn = mkButton('audio-btn small', '🔊', 'Listen to the English word');
+    audioBtn.addEventListener('click', function () {
+      speak(q.english, 'en-US', audioBtn);
+    });
+
+    var copyBtn = mkButton('copy-btn small', '📋', 'Copy the English word');
+    copyBtn.addEventListener('click', function () {
+      copyText(q.english, copyBtn);
+    });
+
+    row.appendChild(word);
+    row.appendChild(audioBtn);
+    row.appendChild(copyBtn);
+
+    var desc = document.createElement('div');
+    desc.className = 'description';
+    desc.textContent = q.description;
+
+    container.appendChild(emoji);
+    container.appendChild(row);
+    container.appendChild(desc);
+  }
+
+  /* ---------- Instantiate both quizzes ---------- */
+  var quizAE = createQuizEngine({
+    direction: 'ae',
+    promptText: 'What is the meaning of this word?',
+    scoreEl: document.getElementById('aeScore'),
+    promptEl: document.getElementById('aePrompt'),
+    promptBoxEl: document.getElementById('aePromptBox'),
+    optionsEl: document.getElementById('aeOptions'),
+    feedbackEl: document.getElementById('aeFeedback'),
+    nextBtn: document.getElementById('aeNext'),
+    restartBtn: document.getElementById('aeRestart'),
+    renderPrompt: renderPromptAE
+  });
+
+  var quizEA = createQuizEngine({
+    direction: 'ea',
+    promptText: 'Which Arabic word matches this meaning?',
+    scoreEl: document.getElementById('eaScore'),
+    promptEl: document.getElementById('eaPrompt'),
+    promptBoxEl: document.getElementById('eaPromptBox'),
+    optionsEl: document.getElementById('eaOptions'),
+    feedbackEl: document.getElementById('eaFeedback'),
+    nextBtn: document.getElementById('eaNext'),
+    restartBtn: document.getElementById('eaRestart'),
+    renderPrompt: renderPromptEA
+  });
+
+  /* ============================================================
+     STUDY GUIDE
+     ============================================================ */
+  var studyList   = document.getElementById('studyList');
+  var studyToggle = document.getElementById('studyToggle');
+
+  function buildStudyGuide() {
+    studyList.innerHTML = '';
+
+    VOCAB.forEach(function (v) {
+      var item = document.createElement('div');
+      item.className = 'study-item';
+
+      var em = document.createElement('div');
+      em.className = 'study-emoji';
+      em.textContent = v.emoji;
+
+      var content = document.createElement('div');
+      content.className = 'study-content';
+
+      /* --- Arabic row --- */
+      var arRow = document.createElement('div');
+      arRow.className = 'study-arabic-row';
+
+      var ar = document.createElement('span');
+      ar.className = 'study-arabic';
+      ar.setAttribute('dir', 'rtl');
+      ar.textContent = v.arabic;
+
+      var arAudio = mkButton('audio-btn small', '🔊', 'Listen to the Arabic word');
+      arAudio.addEventListener('click', function () {
+        speak(v.arabic, 'ar-SA', arAudio);
+      });
+
+      var arCopy = mkButton('copy-btn small', '📋', 'Copy the Arabic word');
+      arCopy.addEventListener('click', function () {
+        copyText(v.arabic, arCopy);
+      });
+
+      arRow.appendChild(ar);
+      arRow.appendChild(arAudio);
+      arRow.appendChild(arCopy);
+
+      /* --- Details block (hidden by the toggle) --- */
+      var details = document.createElement('div');
+      details.className = 'study-details';
+
+      var enRow = document.createElement('div');
+      enRow.className = 'study-english-row';
+
+      var en = document.createElement('span');
+      en.className = 'study-english';
+      en.textContent = v.english;
+
+      var enAudio = mkButton('audio-btn small', '🔊', 'Listen to the English word');
+      enAudio.addEventListener('click', function () {
+        speak(v.english, 'en-US', enAudio);
+      });
+
+      enRow.appendChild(en);
+      enRow.appendChild(enAudio);
+
+      var desc = document.createElement('div');
+      desc.className = 'study-desc';
+      desc.textContent = v.description;
+
+      details.appendChild(enRow);
+      details.appendChild(desc);
+
+      content.appendChild(arRow);
+      content.appendChild(details);
+
+      item.appendChild(em);
+      item.appendChild(content);
+      studyList.appendChild(item);
+    });
+  }
+
+  studyToggle.addEventListener('click', function () {
+    var hidden = studyList.classList.toggle('details-hidden');
+    studyToggle.textContent = hidden ? 'Show Details' : 'Hide Details';
+  });
+
+  /* ============================================================
+     GLOBAL SPEECH CLEAN-UP
+     ============================================================ */
+  window.addEventListener('pagehide', stopSpeech);
+  window.addEventListener('beforeunload', stopSpeech);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stopSpeech(); }
+  });
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  renderFlashcard(false);
+  buildStudyGuide();
+  quizAE.start();
+  quizEA.start();
+
+})();
+</script>
+</body>
+</html>
